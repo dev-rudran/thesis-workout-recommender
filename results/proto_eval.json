@@ -1,0 +1,303 @@
+{
+ "proto_no_rules": {
+  "acc": 0.4268209666439755,
+  "f1w": 0.28253271073592623,
+  "f1m": 0.0924770136866794,
+  "bacc": 0.12512285499956197,
+  "mcc": 0.1221617641726882,
+  "kappa": 0.07949362020473472,
+  "hit3": 0.6980939414567733,
+  "hit5": 0.8192648059904697,
+  "mrr": 0.5967984940330073,
+  "ndcg5": 0.6682324880787559,
+  "ndcg10": 0.7370798857044973,
+  "anyhit3": 0.8560245064669844,
+  "logloss": 1.814104073260871,
+  "brier": 0.7472964786087469,
+  "ece": 0.03103592397455748,
+  "auc": 0.6706706863654054,
+  "cov1": 0.45454545454545453,
+  "cov3": 0.9090909090909091
+ },
+ "proto_rules": {
+  "acc": 0.4254594962559564,
+  "f1w": 0.28157334135492057,
+  "f1m": 0.09228758736444832,
+  "bacc": 0.12382050943492134,
+  "mcc": 0.11764705226668869,
+  "kappa": 0.07587234469154469,
+  "hit3": 0.6953710006807352,
+  "hit5": 0.815861130020422,
+  "mrr": 0.5949902481982129,
+  "ndcg5": 0.6661897792853402,
+  "ndcg10": 0.7354521210815635,
+  "anyhit3": 0.853641933287951,
+  "logloss": 2.046565033332769,
+  "brier": 0.749719158152742,
+  "ece": 0.03954732075892819,
+  "auc": 0.6665617518337629,
+  "cov1": 0.45454545454545453,
+  "cov3": 0.9090909090909091
+ },
+ "popularity": {
+  "acc": 0.42035398230088494,
+  "f1w": 0.2820065671602453,
+  "f1m": 0.08623763694063515,
+  "bacc": 0.13678214778459277,
+  "mcc": 0.1419507757944448,
+  "kappa": 0.10921400293011052,
+  "hit3": 0.6793737236215113,
+  "hit5": 0.8022464261402315,
+  "mrr": 0.588686939903754,
+  "ndcg5": 0.6541546880342655,
+  "ndcg10": 0.7303025850684024,
+  "anyhit3": 0.8441116405718175,
+  "logloss": 1.8492096041550528,
+  "brier": 0.758361401185085,
+  "ece": 0.029772048328431437,
+  "auc": 0.639451827000132,
+  "cov1": 0.18181818181818182,
+  "cov3": 0.6363636363636364
+ },
+ "departures": {
+  "share": 0.10006807351940095,
+  "n": 294,
+  "model_correct": 0.2619047619047619,
+  "pop_correct": 0.19727891156462585,
+  "model_done": 0.43197278911564624,
+  "pop_done": 0.3469387755102041
+ },
+ "paired_bootstrap_vs_pop": {
+  "hit3": {
+   "diff": 0.018448264125255274,
+   "ci": [
+    0.008160313138189216,
+    0.028607896528250555
+   ]
+  },
+  "mrr": {
+   "diff": 0.007975573971259814,
+   "ci": [
+    0.0033957027485787827,
+    0.012752727852285489
+   ]
+  },
+  "ndcg5": {
+   "diff": 0.013928700378336939,
+   "ci": [
+    0.008906908045788997,
+    0.018749978125314603
+   ]
+  },
+  "anyhit3": {
+   "diff": 0.01165180394826412,
+   "ci": [
+    0.003403675970047648,
+    0.019409462219196802
+   ]
+  },
+  "logloss": {
+   "diff": -0.03497987448408674,
+   "ci": [
+    -0.04634895954811288,
+    -0.02295249475397912
+   ]
+  },
+  "mcc": {
+   "diff": -0.02020582148442518,
+   "ci": [
+    -0.03490648741199,
+    -0.004620993224583488
+   ]
+  }
+ },
+ "safety": {
+  "share_with_any_flag": 0.3141592920353982,
+  "share_top3_changed": 0.022804628999319263,
+  "share_high_impact_in_top3_flagged_before": 0.0921595598349381,
+  "n_mobility_flag": 727
+ },
+ "explanation_max_abs_error": 8.881784197001252e-16,
+ "examples": {
+  "A": {
+   "profile": {
+    "Age": 24,
+    "Gender": "Male",
+    "Height_cm": 181,
+    "Weight_kg": 79,
+    "Weight_goal": "Maintain",
+    "Tried_lose_weight": 0,
+    "Daily_activity": 2,
+    "Activity_vs_peers": "More"
+   },
+   "health": {},
+   "recommendations": [
+    {
+     "workout": "Team sports",
+     "probability": 0.3484608977266435,
+     "reasons": [
+      "your age (24)",
+      "your gender (male)"
+     ],
+     "text": "Team sports: suggested mainly because of your age (24) and your gender (male)."
+    },
+    {
+     "workout": "Running & jogging",
+     "probability": 0.14829621114214084,
+     "reasons": [
+      "your age (24)",
+      "being more active than others"
+     ],
+     "text": "Running & jogging: suggested mainly because of your age (24) and being more active than others."
+    },
+    {
+     "workout": "Walking & hiking",
+     "probability": 0.13397577012475076,
+     "reasons": [
+      "no recent attempt to lose weight"
+     ],
+     "text": "Walking & hiking: suggested mainly because of no recent attempt to lose weight."
+    }
+   ],
+   "safety_notes": [],
+   "disclaimer": "These suggestions show what people with a similar profile most often do. They are not a medical or training prescription."
+  },
+  "B": {
+   "profile": {
+    "Age": 34,
+    "Gender": "Female",
+    "Height_cm": 164,
+    "Weight_kg": 78,
+    "Weight_goal": "Lose",
+    "Tried_lose_weight": 1,
+    "Daily_activity": 2,
+    "Activity_vs_peers": "Same"
+   },
+   "health": {},
+   "recommendations": [
+    {
+     "workout": "Walking & hiking",
+     "probability": 0.4904660986563008,
+     "reasons": [
+      "your gender (female)",
+      "being as active as others"
+     ],
+     "text": "Walking & hiking: suggested mainly because of your gender (female) and being as active as others."
+    },
+    {
+     "workout": "Aerobics & dance",
+     "probability": 0.18932207209111157,
+     "reasons": [
+      "your gender (female)",
+      "your height (164 cm)"
+     ],
+     "text": "Aerobics & dance: suggested mainly because of your gender (female) and your height (164 cm)."
+    },
+    {
+     "workout": "Cardio machines",
+     "probability": 0.08817251187784818,
+     "reasons": [
+      "your gender (female)",
+      "your recent attempt to lose weight"
+     ],
+     "text": "Cardio machines: suggested mainly because of your gender (female) and your recent attempt to lose weight."
+    }
+   ],
+   "safety_notes": [],
+   "disclaimer": "These suggestions show what people with a similar profile most often do. They are not a medical or training prescription."
+  },
+  "C": {
+   "profile": {
+    "Age": 68,
+    "Gender": "Female",
+    "Height_cm": 160,
+    "Weight_kg": 72,
+    "Weight_goal": "Lose",
+    "Tried_lose_weight": 0,
+    "Daily_activity": 1,
+    "Activity_vs_peers": "Less"
+   },
+   "health": {
+    "Arthritis": 1,
+    "Diabetes": 1
+   },
+   "recommendations": [
+    {
+     "workout": "Walking & hiking",
+     "probability": 0.7221670440569739,
+     "reasons": [
+      "your age (68)",
+      "your gender (female)"
+     ],
+     "text": "Walking & hiking: suggested mainly because of your age (68) and your gender (female)."
+    },
+    {
+     "workout": "Aerobics & dance",
+     "probability": 0.07026946989766236,
+     "reasons": [
+      "your gender (female)",
+      "your height (160 cm)"
+     ],
+     "text": "Aerobics & dance: suggested mainly because of your gender (female) and your height (160 cm)."
+    },
+    {
+     "workout": "Stretching & yoga",
+     "probability": 0.05144344646176493,
+     "reasons": [
+      "your age (68)",
+      "your gender (female)"
+     ],
+     "text": "Stretching & yoga: suggested mainly because of your age (68) and your gender (female)."
+    }
+   ],
+   "safety_notes": [
+    "Because you reported arthritis, high-impact activities are not suggested.",
+    "Please consult a physician before starting moderate or vigorous exercise."
+   ],
+   "disclaimer": "These suggestions show what people with a similar profile most often do. They are not a medical or training prescription."
+  },
+  "D": {
+   "profile": {
+    "Age": 45,
+    "Gender": "Male",
+    "Height_cm": 176,
+    "Weight_kg": 70,
+    "Weight_goal": "Gain",
+    "Tried_lose_weight": 0,
+    "Daily_activity": 3,
+    "Activity_vs_peers": "More"
+   },
+   "health": {},
+   "recommendations": [
+    {
+     "workout": "Walking & hiking",
+     "probability": 0.212716145125903,
+     "reasons": [
+      "no recent attempt to lose weight"
+     ],
+     "text": "Walking & hiking: suggested mainly because of no recent attempt to lose weight."
+    },
+    {
+     "workout": "Strength training",
+     "probability": 0.1687979446412656,
+     "reasons": [
+      "your goal to gain weight",
+      "your gender (male)"
+     ],
+     "text": "Strength training: suggested mainly because of your goal to gain weight and your gender (male)."
+    },
+    {
+     "workout": "Team sports",
+     "probability": 0.12049073905053734,
+     "reasons": [
+      "your gender (male)",
+      "being more active than others"
+     ],
+     "text": "Team sports: suggested mainly because of your gender (male) and being more active than others."
+    }
+   ],
+   "safety_notes": [],
+   "disclaimer": "These suggestions show what people with a similar profile most often do. They are not a medical or training prescription."
+  }
+ }
+}
