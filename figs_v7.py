@@ -41,16 +41,16 @@ fig.tight_layout(); fig.savefig(O + 'fig_metric_ranks.png', dpi=200); plt.close(
 ms = [('mcc', 'MCC'), ('f1w', 'Weighted F1'), ('hit3', 'Hit rate at 3'), ('mrr', 'MRR'), ('ndcg5', 'NDCG@5'), ('anyhit3', 'Any-hit at 3')]
 ser = [('Popularity', 'Popularity', 'Popularity baseline', G), ('XGBoost', 'T3|XGBoost', 'XGBoost', C[1]),
        ('Logistic Regression', 'T3|Logistic Regression', 'Logistic regression', C[0])]
-fig, axs = plt.subplots(1, len(ms), figsize=(10, 3.4))
+fig, axs = plt.subplots(2, 3, figsize=(9, 7.2)); axs = axs.ravel()
 for ax, (k, lab) in zip(axs, ms):
     for j, (dev, ext, name, col) in enumerate(ser):
         a, b = R['rcv'][dev][k][0], R['external'][ext][k]
         ax.plot([0, 1], [a, b], '-o', color=col, lw=2, ms=6, label=name)
-    ax.set_xticks([0, 1], ['1999-2004\n(CV)', '2005-2006\n(external)'], fontsize=8); ax.set_xlim(-0.3, 1.3)
-    ax.set_title(lab, fontsize=10); ax.grid(axis='y', color='#e6e6e6'); ax.locator_params(axis='y', nbins=5)
-    ax.tick_params(axis='y', labelsize=8)
-h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', ncol=3, frameon=False)
-fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(O + 'fig_external.png', dpi=200); plt.close()
+    ax.set_xticks([0, 1], ['1999\u20132004\n(development)', '2005\u20132006\n(independent)'], fontsize=11); ax.set_xlim(-0.35, 1.35)
+    ax.set_title(lab, fontsize=13); ax.grid(axis='y', color='#e6e6e6'); ax.locator_params(axis='y', nbins=5)
+    ax.tick_params(axis='y', labelsize=11); ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
+h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', ncol=3, frameon=False, fontsize=12)
+fig.tight_layout(rect=(0, 0.06, 1, 1), h_pad=2.2); fig.savefig(O + 'fig_external.png', dpi=200); plt.close()
 
 # coverage of workout categories
 fig, ax = plt.subplots(figsize=(7.5, 3.3)); x = np.arange(len(MODELS))
@@ -64,26 +64,7 @@ ax.grid(axis='y', color='#e6e6e6')
 ax.legend(frameon=False, fontsize=8.5, loc='upper center', bbox_to_anchor=(0.5, 1.18), ncol=2)
 fig.tight_layout(); fig.savefig(O + 'fig_coverage.png', dpi=200); plt.close()
 
-# guidelines overview
-steps = [('G1', 'Check what the label means', 'behaviour, prescription or rule;\nvalidity checks before trusting scores'),
-         ('G2', 'Compare with a popularity\nbaseline', 'most common choice per\nage band and gender'),
-         ('G3', 'Choose measures by output\nand data', 'MCC, macro F1, MRR, NDCG,\nlog-loss, calibration, coverage'),
-         ('G4', 'Keep the onboarding form short', 'age, gender, height, weight, goal,\nactivity habits; health as safety rules'),
-         ('G5', 'Choose the model by the\nform of the output', 'shortlist: logistic regression;\nsingle label: tree ensemble'),
-         ('G6', 'Choose the explanation form\nby the audience', 'bar, beeswarm or plain-language\nlocal reason; stable features only'),
-         ('G7', 'Present a shortlist with\nreasons and limits', 'top 3, reasons, safety notes,\n"what similar people do"')]
-fig, ax = plt.subplots(figsize=(8.2, 7.6)); ax.set_xlim(0, 10); ax.set_ylim(0, len(steps) * 1.1 + 0.2); ax.axis('off')
-phase = {0: 'Data and evaluation', 3: 'Model and explanation', 6: 'Delivery'}
-for i, (g, h, t) in enumerate(steps):
-    y = (len(steps) - 1 - i) * 1.1 + 0.25
-    col = C[0] if i < 4 else (C[2] if i < 6 else C[1])
-    ax.add_patch(FancyBboxPatch((0.2, y), 9.6, 0.86, boxstyle='round,pad=0.02,rounding_size=0.12', fc='#f3f6f9', ec=col, lw=1.4))
-    ax.add_patch(FancyBboxPatch((0.35, y + 0.18), 0.9, 0.5, boxstyle='round,pad=0.02,rounding_size=0.1', fc=col, ec=col))
-    ax.text(0.8, y + 0.43, g, ha='center', va='center', color='white', fontweight='bold', fontsize=11)
-    ax.text(1.5, y + 0.43, h, ha='left', va='center', fontsize=10, fontweight='bold', color=INK)
-    ax.text(5.6, y + 0.43, t, ha='left', va='center', fontsize=9, color=INK)
-    if i < len(steps) - 1: ax.annotate('', xy=(0.8, y - 0.22), xytext=(0.8, y + 0.02), arrowprops=dict(arrowstyle='->', color=G, lw=1.2))
-fig.tight_layout(); fig.savefig(O + 'fig_guidelines.png', dpi=200); plt.close()
+# Figure 4.3 (guidelines G1-G7) is drawn by fig_guidelines.py
 print('ok')
 
 # ---------------- Chapter 4 figures recomputed with the tie and smoothing rules ----------------
